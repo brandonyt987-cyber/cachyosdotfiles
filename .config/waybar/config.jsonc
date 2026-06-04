@@ -1,0 +1,174 @@
+// -*- mode: jsonc -*-
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin": "4 8",
+  "reload_style_on_change": true,
+  "spacing": 0,
+  "exclusive": true,
+  "passthrough": false,
+
+  "modules-left":   ["custom/notification", "hyprland/workspaces", "mpris"],
+  "modules-center": ["group/gclock"],
+  "modules-right":  ["group/gsystem", "group/gaudio", "group/gbattery"],
+
+  "group/gclock": {
+    "orientation": "horizontal",
+    "modules": ["clock#date", "clock"]
+  },
+
+  "group/gsystem": {
+    "orientation": "horizontal",
+    "modules": ["cpu", "memory", "temperature", "network", "bluetooth"]
+  },
+
+  "group/gaudio": {
+    "orientation": "horizontal",
+    "modules": ["pulseaudio", "backlight"]
+  },
+
+  "group/gbattery": {
+    "orientation": "horizontal",
+    "modules": ["idle_inhibitor", "power-profiles-daemon", "battery#bat0"]
+  },
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "persistent-workspaces": { "*": 5 },
+    "sort-by-number": true
+  },
+
+  "mpris": {
+    "format": " {artist} - {title}",
+    "format-paused": " {artist} - {title}",
+    "format-stopped": "",
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next",
+    "max-length": 36,
+    "ellipsis": "…"
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Perfil: {profile}",
+    "format-icons": {
+      "default":     "󰣇",
+      "performance": "󱐋",
+      "balanced":    "󰾅",
+      "power-saver": "󰌪"
+    }
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated":   "󰅶",
+      "deactivated": "󰾪"
+    }
+  },
+
+  "battery#bat0": {
+    "bat": "BAT0",
+    "states": { "warning": 30, "critical": 15 },
+    "format":          "{icon}",
+    "format-charging": "󰂄",
+    "format-plugged":  "󰚥",
+    "format-full":     "󰁹",
+    "tooltip-format":  "{capacity}% — {timeTo}",
+    "format-icons": ["󰂎","󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"]
+  },
+
+  "cpu": {
+    "interval": 10,
+    "format": "󰻠 {usage}%",
+    "on-click": "hyprctl dispatch exec '[float; center; size 900 600] kitty --class btop btop'",
+    "states": { "warning": 80, "critical": 90 }
+  },
+
+  "memory": {
+    "interval": 10,
+    "format": "󰍛 {used:0.1f}G",
+    "on-click": "hyprctl dispatch exec '[float; center; size 900 600] kitty --class btop btop'",
+    "states": { "warning": 80, "critical": 90 }
+  },
+
+  "temperature": {
+    "interval": 10,
+    "critical-threshold": 80,
+    "format": "󰔄 {temperatureC}°",
+    "on-click": "hyprctl dispatch exec '[float; center; size 900 600] kitty --class btop btop'"
+  },
+
+  "clock": {
+    "format": "󰥔 {:%H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "clock#date": {
+    "format": "󰃭 {:%d. %m. %Y}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "pulseaudio": {
+    "reverse-scrolling": true,
+    "format":       "󰕾",
+    "format-muted": "󰝟",
+    "tooltip-format": "{volume}% — {desc}",
+    "on-click": "pavucontrol",
+    "on-click-middle": "wpctl set-mute @DEFAULT_SINK@ toggle"
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "󰃞",
+    "tooltip-format": "{percent}%",
+    "reverse-scrolling": true,
+    "on-scroll-up":   "brightnessctl s 1%+",
+    "on-scroll-down": "brightnessctl s 1%-"
+  },
+
+  "network": {
+    "interval": 10,
+    "format-wifi": "📶 {signalStrength}%",
+    "format-ethernet": "󱓞 ETH",
+    "format-disconnected": "󰤭 OFF",
+    "tooltip-format": "{essid}",
+    "on-click-right": "iwgtk"
+  },
+
+
+  "bluetooth": {
+    "format":                   "󰂯",
+    "format-connected":         "󰂱",
+    "format-connected-battery": "󰂱",
+    "format-disabled":          "󰂲",
+    "format-off":               "󰂲",
+    "tooltip-format":           "{controller_alias}\n{num_connections} connected\n{device_alias}",
+    "on-click": "blueman-manager"
+  },
+
+  "tray": {
+    "icon-size": 13,
+    "spacing": 8
+  },
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "󰂚{icon}",
+    "format-icons": {
+      "notification":     " ",
+      "none":             "",
+      "dnd-none":         "󰂛",
+      "dnd-notification": "󰂛 "
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click":       "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
+}

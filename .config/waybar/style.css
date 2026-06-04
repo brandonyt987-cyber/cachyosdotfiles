@@ -1,0 +1,143 @@
+@import "/home/brandon/.cache/wal/colors-waybar.css";
+
+* {
+  font-family: 'JetBrainsMono Nerd Font', monospace;
+  font-weight: 400;
+  font-size: 12px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @foreground;
+  transition: opacity 0.25s ease;
+}
+window#waybar.hidden { opacity: 0.0; }
+
+.modules-left, .modules-center, .modules-right {
+  background: transparent;
+  padding: 0 2px;
+}
+
+tooltip {
+  background: alpha(@color0, 0.97);
+  border: 1px solid alpha(@color4, 0.30);
+  border-radius: 8px;
+  color: @foreground;
+  padding: 5px 10px;
+}
+tooltip label { padding: 3px; }
+
+#tray menu, menu {
+  background: alpha(@color0, 0.97);
+  border: 1px solid alpha(@color4, 0.22);
+  border-radius: 8px;
+  color: @foreground;
+}
+#tray menu > *:hover, menu > *:hover {
+  background: alpha(@color8, 0.35);
+  border-radius: 5px;
+}
+
+#gclock, #gsystem, #gaudio, #gbattery {
+  background: alpha(@color0, 0.55);
+  border: 1px solid alpha(@color4, 0.22);
+  border-radius: 10px;
+  margin: 4px 3px;
+  padding: 0 4px;
+}
+#gclock   { border-color: alpha(@color6, 0.30); }
+#gbattery { border-color: alpha(@color2, 0.25); }
+
+#battery, #cpu, #memory, #temperature,
+#backlight, #pulseaudio, #network, #bluetooth,
+#idle_inhibitor, #power-profiles-daemon,
+#custom-notification, #tray, #mpris,
+#clock, #clock.date {
+  background: transparent;
+  padding: 0 7px;
+  margin: 0;
+  color: alpha(@foreground, 0.80);
+}
+
+#cpu, #memory, #temperature, #pulseaudio, #clock.date, #network {
+  border-right: 1px solid alpha(@foreground, 0.08);
+}
+
+#clock      { color: @color6; font-weight: 500; }
+#clock.date { color: alpha(@color6, 0.70); }
+
+#workspaces {
+  background: alpha(@color0, 0.55);
+  border: 1px solid alpha(@color4, 0.22);
+  border-radius: 10px;
+  padding: 0 4px;
+  margin: 4px 3px;
+}
+#workspaces button {
+  background: transparent;
+  color: alpha(@foreground, 0.28);
+  border-radius: 0;
+  margin: 0 1px;
+  padding: 0 6px;
+  font-size: 13px;
+  transition: color 0.12s ease;
+  box-shadow: none;
+}
+#workspaces button:hover  { background: transparent; color: alpha(@foreground, 0.70); }
+#workspaces button.active { color: @color4; border-bottom: 2px solid @color4; margin-bottom: -2px; }
+#workspaces button.empty  { color: alpha(@foreground, 0.14); }
+
+#mpris {
+  color: alpha(@foreground, 0.50);
+  font-style: italic;
+  padding: 0 10px;
+}
+
+#custom-notification                          { color: alpha(@foreground, 0.55); padding: 0 8px; }
+#custom-notification.notification             { color: @color3; }
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none                 { color: alpha(@foreground, 0.30); }
+
+#power-profiles-daemon { color: alpha(@foreground, 0.60); }
+
+#battery           { color: @color2; font-weight: 500; }
+#battery.warning   { color: @color3; }
+#battery.critical  { color: @color1; }
+#battery.charging,
+#battery.plugged   { color: @color2; }
+
+@keyframes blink {
+  to { color: @color0; background: @color1; border-radius: 8px; }
+}
+#battery.critical:not(.charging) {
+  animation: blink 0.6s steps(10) infinite alternate;
+}
+
+#cpu         { color: @color4; }
+#memory      { color: @color5; }
+#temperature { color: @color6; }
+#cpu.warning,    #memory.warning,    #temperature.warning    { color: @color3; }
+#cpu.critical,   #memory.critical,   #temperature.critical   { color: @color1; }
+
+#network              { color: alpha(@foreground, 0.65); }
+#network.disconnected { color: @color1; }
+
+#bluetooth                 { color: @color4; padding: 0 8px; }
+#bluetooth.connected       { color: @color4; font-weight: 500; }
+#bluetooth.disabled,
+#bluetooth.off             { color: alpha(@foreground, 0.25); }
+
+#pulseaudio       { color: @color6; }
+#pulseaudio.muted { color: alpha(@foreground, 0.28); }
+#backlight        { color: @color3; }
+
+#idle_inhibitor           { color: alpha(@foreground, 0.40); }
+#idle_inhibitor.activated { color: @color3; }
+
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; color: @color1; }

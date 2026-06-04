@@ -1,0 +1,62 @@
+"$schema" = "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json"
+version = 2
+final_space = true
+console_title_template = '{{ .Shell }} - {{ .Folder }}'
+
+[[blocks]]
+  type = "prompt"
+  alignment = "left"
+  newline = true
+  filler = "."
+
+  [[blocks.segments]]
+    type = "text"
+    style = "plain"
+    foreground = "#4fc3f7"
+    template = "⌐, "
+
+  [[blocks.segments]]
+    type = "git"
+    style = "plain"
+    foreground = "#4fc3f7"
+    template = "{{ if .UpstreamGone }}↑ {{ end }}{{ if .Working.Changed }}✎ {{ end }}"
+
+  [[blocks.segments]]
+    type = "path"
+    style = "plain"
+    foreground = "#4fc3f7"
+    template = "{{ .Path }} "
+
+    [blocks.segments.properties]
+      style = "folder"
+      home_icon = "~"
+
+[[blocks]]
+  type = "prompt"
+  alignment = "right"
+
+  [[blocks.segments]]
+    type = "time"
+    style = "plain"
+    foreground = "#4fc3f7"
+    template = "⊙ {{ .CurrentDate | date \"03:04:05 PM\" }}"
+
+[[blocks]]
+  type = "prompt"
+  alignment = "left"
+  newline = true
+
+  [[blocks.segments]]
+    type = "status"
+    style = "plain"
+    foreground = "#50fa7b"
+    foreground_templates = ["{{ if gt .Code 0 }}#ff5555{{ end }}"]
+    template = "-> "
+
+    [blocks.segments.properties]
+      always_enabled = true
+
+[transient_prompt]
+  background = "transparent"
+  foreground = "#50fa7b"
+  template = "-> "

@@ -16,3 +16,4 @@ export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:/home/$USER/.
 # Update alias
 alias update='sudo snapper cleanup timeline && sudo pacman -Syu'
 
+unsetopt CORRECT
