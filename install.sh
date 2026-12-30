@@ -1,124 +1,57 @@
 #!/bin/bash
+# Instala los dotfiles (CachyOS / Arch + Hyprland).
+# Lo que ya tengas se mueve a una copia de seguridad; no se borra nada.
+set -euo pipefail
 
-# ============================================
-#   Dotfiles Install Script
-#   Repo: https://github.com/brandonyt987-cyber/cachyosdotfiles
-#   For: CachyOS + Hyprland
-# ============================================
-
-set -e # stop on any error
-
-REPO="https://github.com/brandonyt987-cyber/cachyosdotfiles.git"
-DOTFILES_DIR="$HOME/dotfiles-temp"
-
-echo ""
-echo "╔══════════════════════════════════════╗"
-echo "║     Installing Brandon's Dotfiles    ║"
-echo "╚══════════════════════════════════════╝"
-echo ""
-
-# ── 1. Clone the repo ──────────────────────────────────────────
-echo "📥 Cloning dotfiles repo..."
-if [ -d "$DOTFILES_DIR" ]; then
-  echo "  → Folder already exists, pulling latest..."
-  git -C "$DOTFILES_DIR" pull
-else
-  git clone "$REPO" "$DOTFILES_DIR"
-fi
-echo "  ✓ Done"
-
-# ── 2. Backup existing configs ─────────────────────────────────
+REPO="${REPO:-https://github.com/brandonyt987-cyber/cachyosdotfiles.git}"
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d_%H%M%S)"
-echo ""
-echo "💾 Backing up existing configs to $BACKUP_DIR ..."
-mkdir -p "$BACKUP_DIR"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+SRC="$TMP/dotfiles"
 
-backup() {
-  [ -e "$HOME/$1" ] && cp -r "$HOME/$1" "$BACKUP_DIR/" && echo "  → backed up $1"
-}
+ITEMS=(
+  .zshrc .bashrc .bash_profile
+  .config/btop .config/cava .config/fish .config/foot .config/hypr
+  .config/kitty .config/nvim .config/rofi .config/swaync .config/swayosd
+  .config/tmux .config/wal .config/walker .config/waybar .config/wezterm
+  .config/wlogout .config/yazi .config/zsh
+)
 
-backup .zshrc
-backup .bashrc
-backup .config/hypr
-backup .config/waybar
-backup .config/kitty
-backup .config/fish
-backup .config/zsh
-backup .config/tmux
-backup .config/rofi
-backup .config/wezterm
-backup .config/yazi
-backup .config/swaync
-backup .config/swayosd
-backup .config/walker
-backup .config/wlogout
-backup .config/nvim
-echo "  ✓ Done"
+command -v git >/dev/null || { echo "Falta git: sudo pacman -S git"; exit 1; }
 
-# ── 3. Copy dotfiles ───────────────────────────────────────────
-echo ""
-echo "📂 Copying dotfiles..."
+echo "==> Descargando dotfiles (incluye los plugins de Yazi)"
+git clone --depth 1 --recurse-submodules "$REPO" "$SRC"
 
-copy_file() {
-  src="$DOTFILES_DIR/$1"
-  dst="$HOME/$1"
-  if [ -e "$src" ]; then
-    mkdir -p "$(dirname "$dst")"
-    cp -r "$src" "$dst"
-    echo "  ✓ $1"
-  else
-    echo "  ⚠ Skipped (not found): $1"
+# Los archivos sueltos no necesitan datos de git
+find "$SRC/.config" -name .git -prune -exec rm -rf {} +
+# Cambia la ruta personal del autor por la tuya
+grep -rlIZ '/home/brandon' "$SRC/.config" | xargs -0 -r sed -i "s|/home/brandon|$HOME|g"
+
+echo "==> Copia de seguridad en $BACKUP_DIR"
+for item in "${ITEMS[@]}"; do
+  [ -e "$SRC/$item" ] || continue
+  if [ -e "$HOME/$item" ] || [ -L "$HOME/$item" ]; then
+    mkdir -p "$BACKUP_DIR/$(dirname "$item")"
+    mv "$HOME/$item" "$BACKUP_DIR/$item"
   fi
-}
+  mkdir -p "$(dirname "$HOME/$item")"
+  cp -r "$SRC/$item" "$HOME/$item"
+  echo "  ✓ $item"
+done
 
-copy_file .zshrc
-copy_file .bashrc
-copy_file .config/hypr
-copy_file .config/waybar
-copy_file .config/kitty
-copy_file .config/fish
-copy_file .config/zsh
-copy_file .config/tmux
-copy_file .config/rofi
-copy_file .config/wezterm
-copy_file .config/yazi
-copy_file .config/swaync
-copy_file .config/swayosd
-copy_file .config/walker
-copy_file .config/wlogout
-copy_file .config/nvim
+echo "==> Fondos y scripts (sin sobrescribir los tuyos)"
+mkdir -p "$HOME/Pictures/wallpapers" "$HOME/Pictures/Screenshots" "$HOME/scripts"
+cp -r --update=none "$SRC/wallpapers/." "$HOME/Pictures/wallpapers/"
+cp -r --update=none "$SRC/scripts/." "$HOME/scripts/"
 
-# ── 4. Copy wallpapers & scripts ──────────────────────────────
-echo ""
-echo "🖼  Copying wallpapers and scripts..."
-
-if [ -d "$DOTFILES_DIR/wallpapers" ]; then
-  mkdir -p "$HOME/wallpapers"
-  cp -r "$DOTFILES_DIR/wallpapers/." "$HOME/wallpapers/"
-  echo "  ✓ wallpapers"
+# Waybar, rofi, kitty y hyprlock leen los colores que genera pywal
+if command -v wal >/dev/null; then
+  echo "==> Generando colores"
+  wal -n -s -t -e -q -i "$HOME/Pictures/wallpapers/fondooo.jpg" || echo "  ! pywal falló; elige un fondo con SUPER+F"
+else
+  echo "  ! Falta pywal: ejecuta install-apps.sh y luego elige un fondo con SUPER+F"
 fi
 
-if [ -d "$DOTFILES_DIR/scripts" ]; then
-  mkdir -p "$HOME/scripts"
-  cp -r "$DOTFILES_DIR/scripts/." "$HOME/scripts/"
-  chmod +x "$HOME/scripts/"*.sh 2>/dev/null || true
-  echo "  ✓ scripts (made executable)"
-fi
-
-# ── 5. Cleanup ─────────────────────────────────────────────────
-echo ""
-echo "🧹 Cleaning up temp folder..."
-rm -rf "$DOTFILES_DIR"
-echo "  ✓ Done"
-
-# ── 6. Done ────────────────────────────────────────────────────
-echo ""
-echo "╔══════════════════════════════════════╗"
-echo "║         ✅ Install Complete!         ║"
-echo "╚══════════════════════════════════════╝"
-echo ""
-echo "  Backup saved to: $BACKUP_DIR"
-echo "  Reload your shell:  source ~/.zshrc"
-echo "  Then restart Hyprland or log out/in."
-echo ""
-
+echo
+echo "Listo. Cierra sesión y entra en Hyprland."
+[ ! -d "$BACKUP_DIR" ] || echo "Tu configuración anterior: $BACKUP_DIR"

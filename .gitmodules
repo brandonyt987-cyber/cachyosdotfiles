@@ -1,0 +1,36 @@
+[submodule ".config/yazi/plugins/archivemount.yazi"]
+	path = .config/yazi/plugins/archivemount.yazi
+	url = https://github.com/AnirudhG07/archivemount.yazi
+[submodule ".config/yazi/plugins/epub-preview.yazi"]
+	path = .config/yazi/plugins/epub-preview.yazi
+	url = https://github.com/kirasok/epub-preview.yazi
+[submodule ".config/yazi/plugins/exifaudio.yazi"]
+	path = .config/yazi/plugins/exifaudio.yazi
+	url = https://github.com/Sonico98/exifaudio.yazi.git
+[submodule ".config/yazi/plugins/glow.yazi"]
+	path = .config/yazi/plugins/glow.yazi
+	url = https://github.com/Reledia/glow.yazi.git
+[submodule ".config/yazi/plugins/miller.yazi"]
+	path = .config/yazi/plugins/miller.yazi
+	url = https://github.com/Reledia/miller.yazi.git
+[submodule ".config/yazi/plugins/open-with-cmd.yazi"]
+	path = .config/yazi/plugins/open-with-cmd.yazi
+	url = https://github.com/Ape/open-with-cmd.yazi
+[submodule ".config/yazi/plugins/ouch.yazi"]
+	path = .config/yazi/plugins/ouch.yazi
+	url = https://github.com/ndtoan96/ouch.yazi
+[submodule ".config/yazi/plugins/what-size.yazi"]
+	path = .config/yazi/plugins/what-size.yazi
+	url = https://github.com/pirafrank/what-size.yazi
+[submodule ".config/yazi/plugins/yamb.yazi"]
+	path = .config/yazi/plugins/yamb.yazi
+	url = https://github.com/h-hg/yamb.yazi.git
+[submodule ".config/yazi/plugins/yatline-githead.yazi"]
+	path = .config/yazi/plugins/yatline-githead.yazi
+	url = https://github.com/imsi32/yatline-githead.yazi
+[submodule ".config/yazi/plugins/yatline-gruvbox.yazi"]
+	path = .config/yazi/plugins/yatline-gruvbox.yazi
+	url = https://github.com/imsi32/yatline-gruvbox.yazi
+[submodule ".config/yazi/plugins/yatline.yazi"]
+	path = .config/yazi/plugins/yatline.yazi
+	url = https://github.com/imsi32/yatline.yazi

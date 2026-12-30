@@ -1,0 +1,10 @@
+/* Portapapeles: mismo estilo que Wi-Fi y Bluetooth, centrado y con búsqueda */
+@import "~/.config/rofi/popup.rasi"
+window   { location: center; anchor: center; x-offset: 0; y-offset: 0; width: 600px; }
+mainbox  { children: [ inputbar, listview, message ]; }
+entry    { placeholder: "Buscar…"; }
+listview { lines: 8; }
+element  { children: [ element-icon, element-text ]; spacing: 10px; }
+element-icon { size: 34px; background-color: transparent; }
+element-text { vertical-align: 0.5; }
+textbox  { horizontal-align: 0.5; }

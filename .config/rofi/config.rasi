@@ -13,5 +13,5 @@ configuration {
     case-sensitive:             false;
 }
 
-/* IMPORTANTE: Acá llamamos a los colores generados por tu script de wallpaper */
-@import "~/.cache/wal/colors-rofi-dark.rasi"
+/* IMPORTANTE: el tema usa los colores que genera tu script de wallpaper */
+@theme "~/.config/rofi/launcher.rasi"

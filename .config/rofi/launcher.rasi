@@ -1,0 +1,11 @@
+/* Lanzador de aplicaciones: mismo estilo que Wi-Fi y Bluetooth */
+@import "~/.config/rofi/popup.rasi"
+configuration { icon-theme: "Papirus-Dark"; }
+window   { location: center; anchor: center; x-offset: 0; y-offset: 0; width: 320px; }
+mainbox  { children: [ inputbar, listview ]; spacing: 8px; }
+inputbar { background-color: transparent; border: 0 0 1px 0; border-color: @selected-normal-background; border-radius: 0; }
+entry    { placeholder: "Buscar…"; placeholder-color: @selected-normal-background; }
+listview { lines: 6; }
+element  { children: [ element-icon, element-text ]; spacing: 10px; padding: 6px 12px; }
+element-icon { size: 24px; background-color: transparent; }
+element-text { vertical-align: 0.5; }

@@ -30,7 +30,7 @@
 
   "group/gbattery": {
     "orientation": "horizontal",
-    "modules": ["idle_inhibitor", "power-profiles-daemon", "battery#bat0"]
+    "modules": ["idle_inhibitor", "battery#bat0"]
   },
 
   "hyprland/workspaces": {
@@ -50,18 +50,7 @@
     "max-length": 36,
     "ellipsis": "…"
   },
-
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Perfil: {profile}",
-    "format-icons": {
-      "default":     "󰣇",
-      "performance": "󱐋",
-      "balanced":    "󰾅",
-      "power-saver": "󰌪"
-    }
-  },
-
+ 
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
@@ -72,6 +61,7 @@
 
   "battery#bat0": {
     "bat": "BAT0",
+    "on-click": "/home/brandon/.config/hypr/scripts/battery.sh",
     "states": { "warning": 30, "critical": 15 },
     "format":          "{icon}",
     "format-charging": "󰂄",
@@ -84,14 +74,14 @@
   "cpu": {
     "interval": 10,
     "format": "󰻠 {usage}%",
-    "on-click": "hyprctl dispatch exec '[float; center; size 900 600] kitty --class btop btop'",
+    "on-click": "kitty --class kitty-btop btop",
     "states": { "warning": 80, "critical": 90 }
   },
 
   "memory": {
     "interval": 10,
     "format": "󰍛 {used:0.1f}G",
-    "on-click": "hyprctl dispatch exec '[float; center; size 900 600] kitty --class btop btop'",
+    "on-click": "kitty --class kitty-btop btop",
     "states": { "warning": 80, "critical": 90 }
   },
 
@@ -99,7 +89,7 @@
     "interval": 10,
     "critical-threshold": 80,
     "format": "󰔄 {temperatureC}°",
-    "on-click": "hyprctl dispatch exec '[float; center; size 900 600] kitty --class btop btop'"
+    "on-click": "kitty --class kitty-btop btop"
   },
 
   "clock": {
@@ -117,7 +107,7 @@
     "format":       "󰕾",
     "format-muted": "󰝟",
     "tooltip-format": "{volume}% — {desc}",
-    "on-click": "pavucontrol",
+    "on-click": "~/.config/waybar/sound-menu.sh",
     "on-click-middle": "wpctl set-mute @DEFAULT_SINK@ toggle"
   },
 
@@ -131,12 +121,20 @@
   },
 
   "network": {
-    "interval": 10,
-    "format-wifi": "📶 {signalStrength}%",
-    "format-ethernet": "󱓞 ETH",
-    "format-disconnected": "󰤭 OFF",
-    "tooltip-format": "{essid}",
-    "on-click-right": "iwgtk"
+    "interval": 5,
+    "format": "󰅖",
+    "format-wifi": "{icon}",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "format-ethernet": "󰈀",
+    "format-linked": "󰅖",
+    "format-disconnected": "󰅖",
+    "format-disabled": "󰅖",
+    "tooltip-format": "{ifname}",
+    "tooltip-format-wifi": "{essid}",
+    "tooltip-format-disconnected": "Sin conexión",
+    "tooltip-format-disabled": "Wi-Fi apagado",
+    "on-click": "~/.config/waybar/wifi-menu.sh",
+    "on-click-right": "nm-connection-editor"
   },
 
 
@@ -147,7 +145,8 @@
     "format-disabled":          "󰂲",
     "format-off":               "󰂲",
     "tooltip-format":           "{controller_alias}\n{num_connections} connected\n{device_alias}",
-    "on-click": "blueman-manager"
+    "on-click": "~/.config/waybar/bluetooth-menu.sh",
+    "on-click-right": "kitty --class kitty-bt bluetui"
   },
 
   "tray": {

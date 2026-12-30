@@ -27,7 +27,8 @@ APPS=(
   # Hyprland ecosystem
   hyprland
   waybar
-  hyprpaper
+  awww
+  python-pywal
   hypridle
   hyprlock
   xdg-desktop-portal-hyprland
@@ -35,18 +36,21 @@ APPS=(
   # Terminals
   kitty
   wezterm
+  foot
 
   # Shell
   fish
   zsh
-  starship
+  cachyos-fish-config
+  cachyos-zsh-config
+  oh-my-posh-bin
 
   # Notifications & OSD
   swaync
   swayosd
 
   # Launchers & menus
-  rofi-wayland
+  rofi
   walker
   wlogout
 
@@ -56,12 +60,14 @@ APPS=(
 
   # Editor
   neovim
+  code
 
   # Multiplexer
   tmux
 
   # Browser
   brave-bin
+  zen-browser-bin
 
   # Music & media
   spotify-launcher
@@ -74,6 +80,8 @@ APPS=(
 
   # Fonts & theming
   ttf-jetbrains-mono-nerd
+  ttf-fira-sans
+  papirus-icon-theme
   noto-fonts-emoji
 
   # Utilities
@@ -88,6 +96,20 @@ APPS=(
   playerctl
   grim
   slurp
+  grimblast-git
+  cliphist
+  jq
+  imagemagick
+  libnotify
+  socat
+  cava
+  wiremix
+  bluetui
+  bluez-utils
+  network-manager-applet
+  nm-connection-editor
+  pacman-contrib
+  qt5ct
   wl-clipboard
   polkit-kde-agent
 )

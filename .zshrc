@@ -13,7 +13,15 @@ unsetopt CORRECT
 
 export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:/home/$USER/.local/share/flatpak/exports/share
 
-# Update alias
-alias update='sudo snapper cleanup timeline && sudo pacman -Syu'
+# Actualiza todo: repos + AUR + Flatpak. snap-pac crea los snapshots solo.
+unalias update 2>/dev/null
+update() {
+  paru -Syu || return
+  flatpak update
+  local nuevos=$(pacdiff -o 2>/dev/null)
+  [[ -n "$nuevos" ]] && print "\nConfiguraciones nuevas por revisar (.pacnew):\n$nuevos"
+  if [[ ! -d /usr/lib/modules/$(uname -r) ]]; then print "\nSe actualizó el kernel: reinicia el equipo."; fi
+}
 
 unsetopt CORRECT
+
